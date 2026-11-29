@@ -11,6 +11,11 @@ each get their own entry instead.
 
 ## [Unreleased]
 
+### Fixed
+- ARIB captions in TS recordings no longer show formatting tags such as
+  `{\an7}` or `{\pos(...)}` as part of the caption text. Ruby (furigana)
+  over the captions is no longer shown.
+
 ## [0.7.1] — 2026-11-28
 
 ### Changed

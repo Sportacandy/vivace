@@ -16,7 +16,7 @@ inputs:
     default: '6.12.0'
   release-tag:
     description: The vivace-qt-build release that has the kit.
-    default: 'qt-6.12.0-vivace-1'
+    default: 'qt-6.12.0-vivace-2'
   repository:
     description: The repository of the release.
     default: 'Sportacandy/vivace-qt-build'
