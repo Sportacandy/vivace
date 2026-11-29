@@ -17,6 +17,11 @@ is also published from the tip of `main` between tagged releases. See
 
 ## Status
 
+**v0.7.2** — ARIB captions in TS recordings no longer show formatting
+tags such as `{\an7}` or `{\pos(...)}` as part of the caption text. Ruby
+(furigana) over the captions is no longer shown. See CHANGELOG.md for
+details.
+
 **v0.7.1** — On Android in fullscreen, a tap in the top third of the
 screen shows or hides the toolbar, and a tap in the bottom third shows or
 hides the control bar, so you no longer have to touch the thin edge of
