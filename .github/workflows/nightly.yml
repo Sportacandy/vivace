@@ -468,6 +468,17 @@ jobs:
           kit: android_arm64_v8a
           add-to-path: 'false'
 
+      - name: Write the signing keystore
+        shell: bash
+        env:
+          KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+        run: |
+          if [ -z "$KEYSTORE_BASE64" ]; then
+            echo "::error::The ANDROID_KEYSTORE_BASE64 secret is not set."
+            exit 1
+          fi
+          printf '%s' "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/vivace.jks"
+
       - name: Configure
         # See build.yml's own "Configure" step comment for why
         # CMAKE_FIND_ROOT_PATH_MODE_PACKAGE=BOTH is needed. No
@@ -485,10 +496,16 @@ jobs:
             -DCMAKE_PREFIX_PATH="$QT_ROOT_DIR" \
             -DCMAKE_FIND_ROOT_PATH_MODE_PACKAGE=BOTH \
             -DQT_HOST_PATH="$QT_HOST_PATH" \
-            -DCMAKE_BUILD_TYPE=Release
+            -DCMAKE_BUILD_TYPE=Release \
+            -DQT_ANDROID_SIGN_APK=ON
 
       - name: Build APK
         shell: bash
+        env:
+          QT_ANDROID_KEYSTORE_PATH: ${{ runner.temp }}/vivace.jks
+          QT_ANDROID_KEYSTORE_ALIAS: ${{ secrets.ANDROID_KEYSTORE_ALIAS }}
+          QT_ANDROID_KEYSTORE_STORE_PASS: ${{ secrets.ANDROID_KEYSTORE_STORE_PASS }}
+          QT_ANDROID_KEYSTORE_KEY_PASS: ${{ secrets.ANDROID_KEYSTORE_KEY_PASS }}
         run: cmake --build build-android --target vivace_make_apk --parallel 2
 
       - name: Locate the built APK
@@ -497,10 +514,10 @@ jobs:
         # paths has been the recurring failure mode in this whole effort.
         shell: bash
         run: |
-          APK=$(find build-android/android-build -iname '*.apk' | head -n 1)
+          APK=$(find build-android/android-build -iname '*-signed.apk' | head -n 1)
           if [ -z "$APK" ]; then
-            echo "::error::No .apk file found under build-android/android-build"
-            find build-android/android-build -maxdepth 4 || true
+            echo "::error::No signed .apk file found under build-android/android-build"
+            find build-android/android-build -iname '*.apk' || true
             exit 1
           fi
           echo "Found APK: $APK"

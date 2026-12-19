@@ -383,6 +383,11 @@ set_target_properties(vivace PROPERTIES
     # what the OS reads from the bundle before/around that). Only changes the
     # menu-bar/Get Info name; the file in Finder stays vivace.app.
     MACOSX_BUNDLE_BUNDLE_NAME "Vivace"
+    # The full version (0.7.2) on macOS and iOS: without these, Qt sets
+    # CFBundleShortVersionString to major.minor only (0.7), which Finder's
+    # Get Info, the About box of the macOS app menu and iOS show.
+    MACOSX_BUNDLE_SHORT_VERSION_STRING "${PROJECT_VERSION}"
+    MACOSX_BUNDLE_BUNDLE_VERSION "${PROJECT_VERSION}"
     # Android: without this, Qt's own CMake Android integration
     # (Qt6AndroidGradleHelpers.cmake, inside the Qt-for-Android kit itself,
     # not this repo) silently defaults the app's package/applicationId to
@@ -507,12 +512,8 @@ if(IOS)
     target_sources(vivace PRIVATE "${vivace_ios_assets}")
     set_source_files_properties("${vivace_ios_assets}" PROPERTIES
         MACOSX_PACKAGE_LOCATION Resources)
-    # The full version (0.7.2): without these, Qt sets CFBundleShortVersionString
-    # to major.minor only (0.7), which iOS shows as the app version.
     set_target_properties(vivace PROPERTIES
         MACOSX_BUNDLE_INFO_PLIST "${CMAKE_CURRENT_SOURCE_DIR}/packaging/ios/Info.plist.in"
-        MACOSX_BUNDLE_SHORT_VERSION_STRING "${PROJECT_VERSION}"
-        MACOSX_BUNDLE_BUNDLE_VERSION "${PROJECT_VERSION}"
         XCODE_ATTRIBUTE_ASSETCATALOG_COMPILER_APPICON_NAME AppIcon)
 
     qt_add_ios_ffmpeg_libraries(vivace)

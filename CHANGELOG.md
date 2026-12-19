@@ -16,6 +16,13 @@ each get their own entry instead.
   untested on real devices. Sign it with your own Apple ID before you
   install it; see "iOS" in README.md.
 
+### Fixed
+- The Android APK from CI can be installed. It had no signature before;
+  CI now signs it with the project's private key, so later APKs install
+  over it as updates.
+- macOS and iOS show the full version (for example 0.7.2) instead of
+  the major and minor numbers only (0.7).
+
 ## [0.7.2] — 2026-11-29
 
 ### Fixed

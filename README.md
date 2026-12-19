@@ -235,17 +235,13 @@ The Android build (`Vivace-android-arm64-v8a-debug.apk`, from
 [nightly build](https://github.com/Sportacandy/vivace/releases/tag/nightly))
 is an early port. Two things worth knowing before installing it:
 
-- **It's an unsigned, debug-signed APK — not a production release
-  build.** There's no real Android signing keystore set up for this
-  project yet (matching every other platform here — none of them have
-  real code-signing set up either), so CI's Gradle build signs it with
-  its own auto-generated debug key. Android will warn that the app is
-  from an unverified/unknown source during install (you'll need to
-  allow it explicitly), and some devices' Play Protect may flag a
-  debug-signed APK more aggressively than it would a properly-signed
-  release — expected, not a sign anything is actually wrong with the
-  build. Because every CI build reuses the same debug key, installing a
-  newer release over an older one works as a normal in-place update.
+- **It's signed with the project's private key, not an official release
+  key** (hence "-debug" in the name). CI signs every APK with the same
+  key, so a newer APK installs over an older one as an update. Android
+  warns that the app comes from an unknown source, so allow the install
+  when it asks. Play Protect can also warn about it, as it does for other
+  apps from outside Google Play. APKs from CI before this change had no
+  signature, and Android refused to install them.
 - **It includes the custom `qtmultimedia` patches** (AV1 decode, the
   improved speed/pitch compensation and bitmap-subtitle display, all
   described below): CI builds it against the `android_arm64_v8a` kit of
