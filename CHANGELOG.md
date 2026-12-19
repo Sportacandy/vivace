@@ -11,6 +11,11 @@ each get their own entry instead.
 
 ## [Unreleased]
 
+### Added
+- An unsigned iOS build (`Vivace-ios-arm64-unsigned.ipa`) for developers,
+  untested on real devices. Sign it with your own Apple ID before you
+  install it; see "iOS" in README.md.
+
 ## [0.7.2] — 2026-11-29
 
 ### Fixed

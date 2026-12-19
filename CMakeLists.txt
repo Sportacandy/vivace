@@ -493,8 +493,10 @@ endif()
 #  - The FFmpeg of the ios kit of vivace-qt-build is dynamic, as
 #    XCFrameworks in the kit's lib/ffmpeg. qt_add_ios_ffmpeg_libraries()
 #    (Qt Multimedia, needs CMake 3.28) links and embeds avcodec, avformat,
-#    avutil, swresample and swscale. The deinterlace patch of the kit also
-#    links avfilter, which that function does not know, so it is added here.
+#    avutil, swresample and swscale. avfilter, which the deinterlace patch
+#    of the kit links, needs nothing here: Qt embeds the frameworks that the
+#    FFmpeg media plugin links (seen in the first CI build, which embedded
+#    avfilter twice when this block added it too).
 # Signing: Qt takes the development team from Xcode's account settings, or
 # from -DCMAKE_XCODE_ATTRIBUTE_DEVELOPMENT_TEAM=<team ID>.
 if(IOS)
@@ -510,17 +512,6 @@ if(IOS)
         XCODE_ATTRIBUTE_ASSETCATALOG_COMPILER_APPICON_NAME AppIcon)
 
     qt_add_ios_ffmpeg_libraries(vivace)
-    set(vivace_avfilter_xcframework
-        "${QT6_INSTALL_PREFIX}/${QT6_INSTALL_LIBS}/ffmpeg/libavfilter.xcframework")
-    if(EXISTS "${vivace_avfilter_xcframework}")
-        set_property(TARGET vivace APPEND PROPERTY
-            XCODE_EMBED_FRAMEWORKS "${vivace_avfilter_xcframework}")
-        target_link_libraries(vivace PRIVATE "${vivace_avfilter_xcframework}")
-    else()
-        message(WARNING "${vivace_avfilter_xcframework} not found. Use the ios kit of "
-                        "https://github.com/Sportacandy/vivace-qt-build/releases: its FFmpeg "
-                        "media plugin needs avfilter.")
-    endif()
 endif()
 
 # Compile the video-equalizer shader to .qsb and embed it under the module

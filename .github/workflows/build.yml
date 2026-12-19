@@ -299,12 +299,6 @@ jobs:
         shell: bash
         run: cmake --build build-android --target vivace --parallel 2
 
-  # iOS: a compile check for the Simulator, without code signing. Device
-  # builds are signed locally with your own Apple Developer account (see
-  # the iOS comment in CMakeLists.txt), so no job publishes an iOS app.
-  # The ios kit is cross-compiled and needs the macos kit as its host Qt.
-  # The ios kit has only an x86_64 Simulator slice, so the Simulator build
-  # is x86_64 (it runs under Rosetta on an Apple silicon Mac).
   build-ios:
     runs-on: macos-latest
     steps:
@@ -324,12 +318,9 @@ jobs:
           kit: ios
           add-to-path: 'false'
 
-      - name: Configure
+      - name: Build the unsigned IPA (arm64)
+        # The same build as the release (packaging/ios/build_ipa.sh), for
+        # iphoneos and without code signing. Nothing is uploaded.
         run: |
-          "$QT_ROOT_DIR/bin/qt-cmake" -S . -B build-ios -G Xcode \
-            -DQT_HOST_PATH="$QT_HOST_ROOT"
-
-      - name: Build
-        run: |
-          cmake --build build-ios --config Release -- \
-            -sdk iphonesimulator -arch x86_64 CODE_SIGNING_ALLOWED=NO
+          chmod +x packaging/ios/build_ipa.sh
+          QT_DIR="$QT_ROOT_DIR" QT_HOST_DIR="$QT_HOST_ROOT" packaging/ios/build_ipa.sh

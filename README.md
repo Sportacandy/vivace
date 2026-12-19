@@ -150,8 +150,9 @@ Prebuilt packages: see [Releases](https://github.com/Sportacandy/vivace/releases
 a Windows NSIS installer, a Linux `.tar.gz` (x86_64 and arm64 for Ubuntu
 24.04; and a separate `-bookworm` arm64 build specifically for Raspberry
 Pi OS — see "Which Linux arm64 build do I want?" below), and a
-macOS `.dmg` for Apple silicon (arm64; it doesn't run on Intel Macs), plus
-a rolling nightly build from `main`.
+macOS `.dmg` for Apple silicon (arm64; it doesn't run on Intel Macs), an
+unsigned iOS `.ipa` for developers (see "iOS" below), plus a rolling
+nightly build from `main`.
 
 ## Requirements
 
@@ -253,6 +254,43 @@ is an early port. Two things worth knowing before installing it:
   be downloaded back to system memory for a software deinterlace filter
   to run on at all, so `Video ▸ Deinterlace` is disabled there rather
   than offered with no effect (see "Deinterlacing" below).
+
+## iOS
+
+The iOS build (`Vivace-ios-arm64-unsigned.ipa`, from
+[Releases](https://github.com/Sportacandy/vivace/releases)) is for
+developers who want to try Vivace on their own iPhone or iPad, at their own
+risk. Read these points before you install it:
+
+- **Nobody has run it on a device yet.** CI builds it, but the iOS port is
+  untested on real hardware. Expect problems.
+- **The IPA is unsigned.** iOS installs only signed apps, so sign the IPA
+  with your own Apple ID or developer certificate before you install it.
+  Sideloading tools such as AltStore or Sideloadly do this with a free
+  Apple ID; the app then expires after 7 days. With a paid Apple Developer
+  account, you can instead build from source in Xcode and sign with your
+  own team (see "Building for iOS" below).
+- **It needs iOS 18 or later** (the minimum of Qt 6.12) and an arm64
+  device.
+- **Some features aren't available.** YouTube playback, Blu-ray Disc
+  playback and the playlist thumbnails need external programs (yt-dlp,
+  ffmpeg) or a disc drive, which iOS doesn't allow or have.
+
+### Building for iOS
+
+You need a Mac with Xcode, the `ios` kit of a
+[vivace-qt-build](https://github.com/Sportacandy/vivace-qt-build/releases)
+release, and the `macos` kit of the same release as its host Qt.
+
+```bash
+<ios kit>/bin/qt-cmake -S . -B build-ios -G Xcode -DQT_HOST_PATH=<macos kit>
+open build-ios/vivace.xcodeproj
+```
+
+In Xcode, select your team under **Signing & Capabilities**, then run the
+app on your device. To make the unsigned IPA that the release has, run
+`packaging/ios/build_ipa.sh` with `QT_DIR` and `QT_HOST_DIR` set to the two
+kits.
 
 ## AV1 support
 

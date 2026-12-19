@@ -284,6 +284,42 @@ jobs:
           make_latest: false
           files: Vivace-macos.dmg
 
+  build-and-release-ios:
+    needs: build-and-release
+    runs-on: macos-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install the host Qt (macos kit)
+        uses: ./.github/actions/install-qt-kit
+        with:
+          kit: macos
+          env-var: QT_HOST_ROOT
+          add-to-path: 'false'
+
+      - name: Install the iOS Qt (ios kit)
+        uses: ./.github/actions/install-qt-kit
+        with:
+          kit: ios
+          add-to-path: 'false'
+
+      - name: Build the unsigned IPA
+        # arm64, for iPhone and iPad. Unsigned: each developer signs it with
+        # their own Apple ID (see the iOS section of README.md), so this job
+        # needs no Apple secret.
+        run: |
+          chmod +x packaging/ios/build_ipa.sh
+          QT_DIR="$QT_ROOT_DIR" QT_HOST_DIR="$QT_HOST_ROOT" packaging/ios/build_ipa.sh
+
+      - name: Update nightly release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: nightly
+          prerelease: true
+          make_latest: false
+          files: Vivace-ios-arm64-unsigned.ipa
+
   build-and-release-android:
     needs: build-and-release
     runs-on: windows-latest
