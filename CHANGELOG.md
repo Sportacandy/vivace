@@ -16,6 +16,13 @@ each get their own entry instead.
   untested on real devices. Sign it with your own Apple ID before you
   install it; see "iOS" in README.md.
 
+### Changed
+- On Windows, macOS, and Linux, ARIB captions in TS recordings show as
+  images with the position, color, and ruby (furigana) of the broadcast.
+  Before, they showed as plain white text at the bottom of the video.
+  On Linux, the captions need a Japanese font, for example from the
+  `fonts-noto-cjk` package.
+
 ### Fixed
 - The Android APK from CI can be installed. It had no signature before;
   CI now signs it with the project's private key, so later APKs install
