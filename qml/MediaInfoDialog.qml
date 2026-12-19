@@ -26,16 +26,16 @@ Window {
     // fixed desktop size (see PreferencesDialog.qml's own comment for
     // why -- no guessed-constant margin, real SafeArea inset used on the
     // content ColumnLayout below instead).
-    width: Qt.platform.os === "android" && transientParent
+    width: Theme.mobile && transientParent
            ? transientParent.width : 640
-    height: Qt.platform.os === "android" && transientParent
+    height: Theme.mobile && transientParent
             ? transientParent.height : 600
-    minimumWidth: Qt.platform.os === "android" ? 0 : 480
-    minimumHeight: Qt.platform.os === "android" ? 0 : 360
+    minimumWidth: Theme.mobile ? 0 : 480
+    minimumHeight: Theme.mobile ? 0 : 360
     color: palette.window
 
     function open() {
-        if (Qt.platform.os === "android") {
+        if (Theme.mobile) {
             x = 0
             y = 0
         } else if (transientParent) {

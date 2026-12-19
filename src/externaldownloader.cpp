@@ -13,6 +13,7 @@
 
 ExternalDownloader::ExternalDownloader(QObject *parent) : QObject(parent)
 {
+#if QT_CONFIG(process)
     m_process = new QProcess(this);
     m_processTree = std::make_unique<ProcessTree>(m_process);
     // Merge stderr into stdout: batch downloaders echo progress to both.
@@ -23,15 +24,18 @@ ExternalDownloader::ExternalDownloader(QObject *parent) : QObject(parent)
             &ExternalDownloader::onErrorOccurred);
     connect(m_process, &QProcess::readyReadStandardOutput, this,
             &ExternalDownloader::onReadyRead);
+#endif
 }
 
 ExternalDownloader::~ExternalDownloader()
 {
+#if QT_CONFIG(process)
     if (m_process->state() != QProcess::NotRunning) {
         m_processTree->killTree();
         m_process->kill();
         m_process->waitForFinished(1000);
     }
+#endif
 }
 
 void ExternalDownloader::setCommand(const QString &command)
@@ -157,13 +161,20 @@ void ExternalDownloader::download(const QString &url)
         args = toolArgs;
     }
 
+#if QT_CONFIG(process)
     m_process->setWorkingDirectory(m_outputFolder);
     setBusy(true);
     m_process->start(program, args);
+#else
+    Q_UNUSED(program)
+    Q_UNUSED(args)
+    emit failed(tr("YouTube playback is not available on this platform."));
+#endif
 }
 
 void ExternalDownloader::cancel()
 {
+#if QT_CONFIG(process)
     if (m_process->state() != QProcess::NotRunning) {
         // waitForFinished() emits finished() synchronously; onFinished() would
         // then treat the partially written file as a finished download.
@@ -174,9 +185,11 @@ void ExternalDownloader::cancel()
         m_process->kill();
         m_process->waitForFinished(1000);
     }
+#endif
     setBusy(false);
 }
 
+#if QT_CONFIG(process)
 void ExternalDownloader::onReadyRead()
 {
     const QString text = QString::fromLocal8Bit(m_process->readAllStandardOutput());
@@ -215,3 +228,4 @@ void ExternalDownloader::onFinished(int exitCode, QProcess::ExitStatus status)
     emit failed(tr("The downloader produced no media file (exit code %1).")
                         .arg(exitCode));
 }
+#endif // QT_CONFIG(process)

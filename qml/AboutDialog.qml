@@ -30,15 +30,15 @@ Window {
     // PreferencesDialog.qml, see its own comment). No guessed-constant
     // margin here -- see the content ColumnLayout below, which uses the
     // real platform-reported SafeArea inset instead.
-    width: Qt.platform.os === "android" && transientParent
+    width: Theme.mobile && transientParent
            ? transientParent.width : 560
-    height: Qt.platform.os === "android" && transientParent
+    height: Theme.mobile && transientParent
             ? transientParent.height : 480
-    minimumWidth: Qt.platform.os === "android" ? 0 : 460
-    minimumHeight: Qt.platform.os === "android" ? 0 : 380
+    minimumWidth: Theme.mobile ? 0 : 460
+    minimumHeight: Theme.mobile ? 0 : 380
 
     function open() {
-        if (Qt.platform.os === "android") {
+        if (Theme.mobile) {
             x = 0
             y = 0
         } else if (transientParent) {

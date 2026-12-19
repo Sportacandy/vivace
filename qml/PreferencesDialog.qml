@@ -36,12 +36,12 @@ Window {
     // transientParent's own bounds EXACTLY (no guessed margin subtracted
     // -- see the REAL fix below, using SafeArea instead) instead of a
     // fixed desktop size.
-    width: Qt.platform.os === "android" && transientParent
+    width: Theme.mobile && transientParent
            ? transientParent.width : 760
-    height: Qt.platform.os === "android" && transientParent
+    height: Theme.mobile && transientParent
             ? transientParent.height : 620
-    minimumWidth: Qt.platform.os === "android" ? 0 : 560
-    minimumHeight: Qt.platform.os === "android" ? 0 : 420
+    minimumWidth: Theme.mobile ? 0 : 560
+    minimumHeight: Theme.mobile ? 0 : 420
     color: palette.window
 
     // Settings snapshot taken on open / last Apply; Cancel restores it.
@@ -71,7 +71,7 @@ Window {
     function open() {
         setBaseline()
         reverting = true
-        if (Qt.platform.os === "android") {
+        if (Theme.mobile) {
             // Fill the transientParent's own bounds exactly -- no
             // centering math needed since width/height already match it.
             x = 0
@@ -314,13 +314,13 @@ Window {
         // guessed-constant subtraction -- see SafeArea-based content
         // margins below instead), so simply matching its height here is
         // correct with no further adjustment.
-        width: Qt.platform.os === "android" ? prefsDialog.width : 460
-        height: Qt.platform.os === "android" ? prefsDialog.height : 520
+        width: Theme.mobile ? prefsDialog.width : 460
+        height: Theme.mobile ? prefsDialog.height : 520
         color: palette.window
 
         function showText(html) {
             helpText.text = html
-            if (Qt.platform.os === "android") {
+            if (Theme.mobile) {
                 x = 0
                 y = 0
             } else if (prefsDialog) {

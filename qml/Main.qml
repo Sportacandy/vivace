@@ -54,7 +54,7 @@ ApplicationWindow {
     // settings, so this stays correct without hardcoding a guessed number.
     // Android has no drag-resizable window at all (always fullscreen), so
     // this is a no-op there.
-    minimumWidth: Qt.platform.os === "android" ? 0
+    minimumWidth: Theme.mobile ? 0
                   : (Settings.showMenuBar ? Math.ceil(mainMenuBar.implicitWidth) : 0)
     visible: true
     // Fullscreen is permanently forced on Android (no real windowed mode
@@ -62,7 +62,7 @@ ApplicationWindow {
     // allow it to be reassigned away: toggleFullscreen() and the Escape
     // shortcut below are both guarded against Android specifically, so
     // this stays true for the whole app lifetime, not just at startup.
-    visibility: Qt.platform.os === "android" ? Window.FullScreen
+    visibility: Theme.mobile ? Window.FullScreen
                                               : Window.AutomaticVisibility
     color: "black"
     title: playerController.mediaTitle !== ""
@@ -90,7 +90,7 @@ ApplicationWindow {
     function toggleFullscreen() {
         // Fullscreen is permanently forced on Android -- never let this
         // exit it (see the `visibility:` property's own comment above).
-        if (Qt.platform.os === "android")
+        if (Theme.mobile)
             return
         visibility = fullscreen ? Window.Windowed : Window.FullScreen
     }
@@ -640,7 +640,7 @@ ApplicationWindow {
         // Plain ">" here, not "▸" -- that glyph didn't render on Android in
         // this Label specifically (user report, 2026-09-12), unlike the
         // menu/dialog text elsewhere that uses it successfully.
-        text: Qt.platform.os === "android"
+        text: Theme.mobile
               ? qsTr("Tap Open > File… to choose media")
               : qsTr("Drop media files here, or press Ctrl+O")
         color: "#808080"
@@ -1829,7 +1829,12 @@ ApplicationWindow {
             }
             s = target
         }
-        if (Qt.platform.os === "android" && youtubeResolver.isSupportedUrl(s)) {
+        if (Qt.platform.os === "ios" && youtubeResolver.isSupportedUrl(s)) {
+            // iOS has neither yt-dlp (Qt has no QProcess there) nor the
+            // embedded interpreter of Android.
+            root.showOsd(qsTr("YouTube playback isn't supported on this device."),
+                         root.osdErrorDurationMs)
+        } else if (Qt.platform.os === "android" && youtubeResolver.isSupportedUrl(s)) {
             // yt-dlp's own subprocess-based mechanism can't run on Android
             // at all (see Settings::youtubeEnabled's own doc comment) --
             // resolve/download via the embedded-Python path instead. Download
@@ -1922,17 +1927,17 @@ ApplicationWindow {
         // SafeArea inset used on the content layout below instead).
         // Declared directly inside Main.qml, so transientParent auto-
         // resolves to the fullscreen root window.
-        width: Qt.platform.os === "android" && transientParent
+        width: Theme.mobile && transientParent
                ? transientParent.width : 320
-        height: Qt.platform.os === "android" && transientParent
+        height: Theme.mobile && transientParent
                 ? transientParent.height : subDelayCol.implicitHeight + 24
-        minimumWidth: Qt.platform.os === "android" ? 0 : 260
-        minimumHeight: Qt.platform.os === "android"
+        minimumWidth: Theme.mobile ? 0 : 260
+        minimumHeight: Theme.mobile
                        ? 0 : subDelayCol.implicitHeight + 24
 
         function open() {
             delaySpin.value = playerController.subtitleDelay
-            if (Qt.platform.os === "android") {
+            if (Theme.mobile) {
                 x = 0
                 y = 0
             } else if (transientParent) {
@@ -2006,19 +2011,19 @@ ApplicationWindow {
         // SafeArea inset used on the content layout below instead). This
         // dialog is declared directly inside Main.qml, so its
         // transientParent auto-resolves to the fullscreen root window.
-        width: Qt.platform.os === "android" && transientParent
+        width: Theme.mobile && transientParent
                ? transientParent.width : 400
-        height: Qt.platform.os === "android" && transientParent
+        height: Theme.mobile && transientParent
                 ? transientParent.height : contentColumn.implicitHeight + 24
-        minimumWidth: Qt.platform.os === "android" ? 0 : 340
-        minimumHeight: Qt.platform.os === "android"
+        minimumWidth: Theme.mobile ? 0 : 340
+        minimumHeight: Theme.mobile
                        ? 0 : contentColumn.implicitHeight + 24
         color: palette.window
 
         function openDialog() {
             useDefaultCheck.checked = playerController.fileAudioDelay === 0
             audioDelaySpin.value = playerController.fileAudioDelay
-            if (Qt.platform.os === "android") {
+            if (Theme.mobile) {
                 x = 0
                 y = 0
             }
@@ -2217,7 +2222,7 @@ ApplicationWindow {
         sequence: "Escape"
         // Fullscreen is permanently forced on Android -- never let Escape
         // exit it there (see the `visibility:` property's own comment).
-        enabled: root.fullscreen && Qt.platform.os !== "android"
+        enabled: root.fullscreen && !Theme.mobile
         onActivated: root.visibility = Window.Windowed
     }
 
@@ -2309,7 +2314,7 @@ ApplicationWindow {
     // Touch taps on Android: a tap in the top third shows the menu bar and
     // toolbar, a tap in the bottom third shows the control bar, and a tap in
     // the middle third runs the single-tap action (see videoMouse).
-    readonly property bool tapRevealsChrome: Qt.platform.os === "android"
+    readonly property bool tapRevealsChrome: Theme.mobile
 
     // Mouse near an edge reveals (and keeps alive) that chrome. Not on
     // Android: there a tap reveals the chrome, and a tap at an edge would

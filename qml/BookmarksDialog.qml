@@ -28,12 +28,12 @@ Window {
     // fixed desktop size (see PreferencesDialog.qml's own comment for
     // why -- no guessed-constant margin, real SafeArea inset used on the
     // content layout below instead).
-    width: Qt.platform.os === "android" && transientParent
+    width: Theme.mobile && transientParent
            ? transientParent.width : 460
-    height: Qt.platform.os === "android" && transientParent
+    height: Theme.mobile && transientParent
             ? transientParent.height : 420
-    minimumWidth: Qt.platform.os === "android" ? 0 : 360
-    minimumHeight: Qt.platform.os === "android" ? 0 : 280
+    minimumWidth: Theme.mobile ? 0 : 360
+    minimumHeight: Theme.mobile ? 0 : 280
     color: palette.window
 
     function open() {
@@ -43,7 +43,7 @@ Window {
             copy.push({ time: src[i].time, name: src[i].name })
         work = copy
         listView.currentIndex = -1
-        if (Qt.platform.os === "android") {
+        if (Theme.mobile) {
             x = 0
             y = 0
         } else if (transientParent) {

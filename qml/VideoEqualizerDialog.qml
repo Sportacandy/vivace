@@ -22,15 +22,15 @@ Window {
     // fixed/content-driven desktop size (see PreferencesDialog.qml's own
     // comment for why -- no guessed-constant margin, real SafeArea inset
     // used on the content layout below instead).
-    width: Qt.platform.os === "android" && transientParent
+    width: Theme.mobile && transientParent
            ? transientParent.width : 440
-    height: Qt.platform.os === "android" && transientParent
+    height: Theme.mobile && transientParent
             ? transientParent.height : eqCol.implicitHeight + 24
-    minimumWidth: Qt.platform.os === "android" ? 0 : 360
-    minimumHeight: Qt.platform.os === "android" ? 0 : eqCol.implicitHeight + 24
+    minimumWidth: Theme.mobile ? 0 : 360
+    minimumHeight: Theme.mobile ? 0 : eqCol.implicitHeight + 24
 
     function open() {
-        if (Qt.platform.os === "android") {
+        if (Theme.mobile) {
             x = 0
             y = 0
         } else if (transientParent) {
@@ -178,14 +178,14 @@ Window {
         // its own transientParent exactly (no guessed-constant subtraction
         // -- see SafeArea-based content margins instead), so simply
         // matching its height here is correct.
-        width: Qt.platform.os === "android" ? dialog.width : 360
-        height: Qt.platform.os === "android"
+        width: Theme.mobile ? dialog.width : 360
+        height: Theme.mobile
                 ? dialog.height : savedCol.implicitHeight + 24
-        minimumWidth: Qt.platform.os === "android" ? 0 : 280
-        minimumHeight: Qt.platform.os === "android" ? 0 : savedCol.implicitHeight + 24
+        minimumWidth: Theme.mobile ? 0 : 280
+        minimumHeight: Theme.mobile ? 0 : savedCol.implicitHeight + 24
 
         function showCentered() {
-            if (Qt.platform.os === "android") {
+            if (Theme.mobile) {
                 x = 0
                 y = 0
             } else {

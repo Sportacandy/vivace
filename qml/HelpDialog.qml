@@ -23,12 +23,12 @@ Window {
     // fixed desktop size (see PreferencesDialog.qml's own comment for
     // why -- no guessed-constant margin, real SafeArea inset used on the
     // content layout below instead).
-    width: Qt.platform.os === "android" && transientParent
+    width: Theme.mobile && transientParent
            ? transientParent.width : 820
-    height: Qt.platform.os === "android" && transientParent
+    height: Theme.mobile && transientParent
             ? transientParent.height : 620
-    minimumWidth: Qt.platform.os === "android" ? 0 : 480
-    minimumHeight: Qt.platform.os === "android" ? 0 : 340
+    minimumWidth: Theme.mobile ? 0 : 480
+    minimumHeight: Theme.mobile ? 0 : 340
 
     readonly property string helpRoot: "qrc:/qt/qml/Vivace/help/"
     // Per-language document folder (help/<lang>/), resolved at startup with an
@@ -102,7 +102,7 @@ Window {
     }
 
     function open() {
-        if (Qt.platform.os === "android") {
+        if (Theme.mobile) {
             x = 0
             y = 0
         } else if (transientParent) {

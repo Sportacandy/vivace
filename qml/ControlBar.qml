@@ -148,7 +148,7 @@ Pane {
             // buttons (rewind/forward/chapter/etc.) -- Layout.fillWidth
             // still lets it grow past this on either platform, this only
             // sets the minimum it can shrink to.
-            implicitWidth: Qt.platform.os === "android" ? 40 : 120
+            implicitWidth: Theme.mobile ? 40 : 120
             implicitHeight: 7
             width: slider.availableWidth
             height: implicitHeight
@@ -887,7 +887,7 @@ Pane {
                 // to toggle out of there), so the button has nothing
                 // meaningful left to do -- hidden regardless of the
                 // user's own toolbar layout.
-                visible: controlBar.col(itemId) >= 0 && Qt.platform.os !== "android"
+                visible: controlBar.col(itemId) >= 0 && !Theme.mobile
                 onClicked: controlBar.fullscreenToggleRequested()
             }
             CBtn {

@@ -16,7 +16,7 @@ qt_standard_project_setup(REQUIRES 6.11)
 # narrowly scoped to Android rather than changing anything already verified
 # working elsewhere. VIVACE_HAVE_DBUS gates the DBus-only sources below
 # (mpris2.*, the KWallet keychain backend).
-if(NOT ANDROID)
+if(NOT ANDROID AND NOT IOS)
     find_package(Qt6 6.11 REQUIRED COMPONENTS DBus)
     set(VIVACE_HAVE_DBUS TRUE)
 else()
@@ -114,7 +114,7 @@ endif()
 option(VIVACE_ENABLE_DESKTOP_YOUTUBE_LOGIN
     "Embedded YouTube login via QtWebEngine, for fresh cookies (Windows/Linux/macOS)" ON)
 set(VIVACE_HAVE_DESKTOP_YOUTUBE_LOGIN FALSE)
-if(NOT ANDROID AND VIVACE_ENABLE_DESKTOP_YOUTUBE_LOGIN)
+if(NOT ANDROID AND NOT IOS AND VIVACE_ENABLE_DESKTOP_YOUTUBE_LOGIN)
     find_package(Qt6 COMPONENTS WebEngineCore WebEngineQuick QUIET)
     if(Qt6WebEngineCore_FOUND AND Qt6WebEngineQuick_FOUND)
         set(VIVACE_HAVE_DESKTOP_YOUTUBE_LOGIN TRUE)
@@ -290,10 +290,13 @@ elseif(APPLE)
     # UiHelpers::syncNativeMenu() drives the NSMenu that Qt Quick Controls
     # builds for the menu bar on macOS; there is no public API for it. See the
     # comment on the declaration in src/uihelpers.h. macOS-only, so no other
-    # platform picks up a dependency on Qt's private headers.
-    find_package(Qt6 REQUIRED COMPONENTS QuickPrivate QuickTemplates2Private)
-    target_link_libraries(vivace PRIVATE
-        Qt6::QuickPrivate Qt6::QuickTemplates2Private)
+    # platform picks up a dependency on Qt's private headers. (APPLE is also
+    # set for iOS, which has no menu bar.)
+    if(NOT IOS)
+        find_package(Qt6 REQUIRED COMPONENTS QuickPrivate QuickTemplates2Private)
+        target_link_libraries(vivace PRIVATE
+            Qt6::QuickPrivate Qt6::QuickTemplates2Private)
+    endif()
 elseif(ANDROID)
     # No D-Bus (see VIVACE_HAVE_DBUS above), so neither the real KWallet/
     # Secret-Service backend (elseif(UNIX) below) nor its own Android
@@ -442,8 +445,9 @@ endif()
 # app_256.png is the largest source there is, so the iconset stops at the
 # 256x256 (and 128x128@2x) slots; macOS scales that up for the 512/1024 views
 # it uses in Get Info and large-icon mode. Add icon_512x512{,@2x}.png here if
-# higher-resolution artwork ever appears.
-if(APPLE)
+# higher-resolution artwork ever appears. iOS uses an asset catalog instead
+# (see the iOS block below).
+if(APPLE AND NOT IOS)
     set(vivace_iconset "${CMAKE_CURRENT_BINARY_DIR}/vivace.iconset")
     set(vivace_icns "${CMAKE_CURRENT_BINARY_DIR}/vivace.icns")
     set(vivace_icns_sources
@@ -475,6 +479,48 @@ if(APPLE)
         MACOSX_PACKAGE_LOCATION Resources
         GENERATED TRUE)
     set_target_properties(vivace PROPERTIES MACOSX_BUNDLE_ICON_FILE vivace.icns)
+endif()
+
+# iOS. Configure with the Xcode generator (-G Xcode): embedding the FFmpeg
+# frameworks into the app bundle (XCODE_EMBED_FRAMEWORKS) works only there.
+#  - src/iosplatform.mm: the audio session and the idle timer (UIKit,
+#    AVFoundation), which Qt has no API for.
+#  - packaging/ios/Info.plist.in: Qt's iOS template plus Vivace's keys
+#    (landscape only, background audio, Files app access, document types).
+#    Qt adds its default launch screen.
+#  - packaging/ios/Assets.xcassets: the app icon, icons/app_256.png scaled
+#    to 1024x1024 on white.
+#  - The FFmpeg of the ios kit of vivace-qt-build is dynamic, as
+#    XCFrameworks in the kit's lib/ffmpeg. qt_add_ios_ffmpeg_libraries()
+#    (Qt Multimedia, needs CMake 3.28) links and embeds avcodec, avformat,
+#    avutil, swresample and swscale. The deinterlace patch of the kit also
+#    links avfilter, which that function does not know, so it is added here.
+# Signing: Qt takes the development team from Xcode's account settings, or
+# from -DCMAKE_XCODE_ATTRIBUTE_DEVELOPMENT_TEAM=<team ID>.
+if(IOS)
+    target_sources(vivace PRIVATE src/iosplatform.h src/iosplatform.mm)
+    target_link_libraries(vivace PRIVATE "-framework AVFoundation" "-framework UIKit")
+
+    set(vivace_ios_assets "${CMAKE_CURRENT_SOURCE_DIR}/packaging/ios/Assets.xcassets")
+    target_sources(vivace PRIVATE "${vivace_ios_assets}")
+    set_source_files_properties("${vivace_ios_assets}" PROPERTIES
+        MACOSX_PACKAGE_LOCATION Resources)
+    set_target_properties(vivace PROPERTIES
+        MACOSX_BUNDLE_INFO_PLIST "${CMAKE_CURRENT_SOURCE_DIR}/packaging/ios/Info.plist.in"
+        XCODE_ATTRIBUTE_ASSETCATALOG_COMPILER_APPICON_NAME AppIcon)
+
+    qt_add_ios_ffmpeg_libraries(vivace)
+    set(vivace_avfilter_xcframework
+        "${QT6_INSTALL_PREFIX}/${QT6_INSTALL_LIBS}/ffmpeg/libavfilter.xcframework")
+    if(EXISTS "${vivace_avfilter_xcframework}")
+        set_property(TARGET vivace APPEND PROPERTY
+            XCODE_EMBED_FRAMEWORKS "${vivace_avfilter_xcframework}")
+        target_link_libraries(vivace PRIVATE "${vivace_avfilter_xcframework}")
+    else()
+        message(WARNING "${vivace_avfilter_xcframework} not found. Use the ios kit of "
+                        "https://github.com/Sportacandy/vivace-qt-build/releases: its FFmpeg "
+                        "media plugin needs avfilter.")
+    endif()
 endif()
 
 # Compile the video-equalizer shader to .qsb and embed it under the module
@@ -616,7 +662,7 @@ if(ANDROID)
 endif()
 
 # macOS: screensaver inhibition uses an IOKit power-management assertion.
-if(APPLE)
+if(APPLE AND NOT IOS)
     target_link_libraries(vivace PRIVATE "-framework IOKit" "-framework CoreFoundation")
 endif()
 
@@ -758,7 +804,11 @@ endif()
 # below), not just a warning to tolerate.
 option(VIVACE_ENABLE_BLURAY "Enable Blu-ray Disc playback (needs meson, ninja, and git at configure time)" ON)
 set(VIVACE_HAVE_BLURAY FALSE)
-if(VIVACE_ENABLE_BLURAY)
+# iOS: the meson build below has no iOS cross file, and an iPhone or iPad
+# has no Blu-ray drive, so Blu-ray support is left out there.
+if(VIVACE_ENABLE_BLURAY AND IOS)
+    message(STATUS "Blu-ray Disc playback: DISABLED (not built for iOS)")
+elseif(VIVACE_ENABLE_BLURAY)
     find_program(VIVACE_MESON_EXECUTABLE NAMES meson)
     find_program(VIVACE_NINJA_EXECUTABLE NAMES ninja)
     find_package(Git QUIET)
@@ -1582,7 +1632,7 @@ if(VIVACE_HAVE_DESKTOP_YOUTUBE_LOGIN)
     target_link_libraries(vivace PRIVATE Qt6::WebEngineCore Qt6::WebEngineQuick)
     target_compile_definitions(vivace PRIVATE VIVACE_HAVE_DESKTOP_YOUTUBE_LOGIN=1)
     message(STATUS "Embedded YouTube login (Desktop): ENABLED")
-elseif(NOT ANDROID AND VIVACE_ENABLE_DESKTOP_YOUTUBE_LOGIN)
+elseif(NOT ANDROID AND NOT IOS AND VIVACE_ENABLE_DESKTOP_YOUTUBE_LOGIN)
     message(STATUS "Embedded YouTube login (Desktop): DISABLED (QtWebEngine not found -- "
                     "install it and reconfigure, or set "
                     "VIVACE_ENABLE_DESKTOP_YOUTUBE_LOGIN=OFF to silence this message)")

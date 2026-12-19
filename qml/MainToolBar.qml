@@ -689,7 +689,7 @@ ToolBar {
             // Same reasoning as ControlBar.qml's own fullscreen button:
             // fullscreen is forced on Android, so this has nothing left
             // to toggle there.
-            visible: toolBar.col(itemId) >= 0 && Qt.platform.os !== "android"
+            visible: toolBar.col(itemId) >= 0 && !Theme.mobile
             onClicked: toolBar.fullscreenToggleRequested()
         }
         TBtn {

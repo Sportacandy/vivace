@@ -115,24 +115,28 @@ ColumnLayout {
     TabBar {
         id: tabs
         Layout.fillWidth: true
-        TabButton { text: qsTr("OpenSubtitles") }
-        TabButton {
-            id: youtubeTab
-            text: qsTr("YouTube")
-            // Previously hidden outright on Android (yt-dlp could never run
-            // there) -- no longer applicable: Streaming-mode resolution now
-            // works via an embedded CPython interpreter (see
-            // pythonYoutubeResolver in Main.qml), so this tab is reachable
-            // there again, same as every other platform.
+        // The YouTube tab was hidden on Android once (yt-dlp could never run
+        // there) and is back there: Streaming-mode resolution works via an
+        // embedded CPython interpreter (see pythonYoutubeResolver in
+        // Main.qml). It is hidden on iOS, which has neither yt-dlp (no
+        // QProcess) nor the embedded interpreter. pageIndices maps each
+        // shown tab to its page in the StackLayout below.
+        readonly property var pageLabels: [
+            qsTr("OpenSubtitles"), qsTr("YouTube"), qsTr("Proxy"), qsTr("Cast")
+        ]
+        readonly property var pageIndices: Qt.platform.os === "ios"
+                ? [0, 2, 3]
+                : [0, 1, 2, 3]
+        Repeater {
+            model: tabs.pageIndices
+            TabButton { text: tabs.pageLabels[modelData] }
         }
-        TabButton { text: qsTr("Proxy") }
-        TabButton { text: qsTr("Cast") }
     }
 
     StackLayout {
         Layout.fillWidth: true
         Layout.fillHeight: true
-        currentIndex: tabs.currentIndex
+        currentIndex: tabs.pageIndices[tabs.currentIndex]
 
         // ------------------------------------------- OpenSubtitles
         ScrollView {

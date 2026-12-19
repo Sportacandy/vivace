@@ -253,6 +253,12 @@ void PlaylistThumbnailProvider::processQueue()
 {
     while (m_running < kMaxConcurrent && !m_queue.isEmpty()) {
         const QString mediaPath = m_queue.takeFirst();
+#if !QT_CONFIG(process)
+        // Qt for iOS has no QProcess, so ffmpeg can't make a thumbnail there.
+        m_resolved.insert(mediaPath);
+        m_failed.insert(mediaPath);
+        emit thumbnailUnavailable(QUrl::fromLocalFile(mediaPath));
+#else
         const QFileInfo mediaInfo(mediaPath);
         if (!mediaInfo.exists()) {
             m_resolved.insert(mediaPath);
@@ -335,5 +341,6 @@ void PlaylistThumbnailProvider::processQueue()
                          QStringLiteral("-q:v"), QStringLiteral("3"),
                          QStringLiteral("-update"), QStringLiteral("1"),
                          tempJpgPath });
+#endif
     }
 }

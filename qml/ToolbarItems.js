@@ -97,7 +97,7 @@ var defaultMainToolbar = (function() {
         "previous", "next", "separator",
         "audiotrack", "subtitletrack", "spacer"
     ];
-    if (Qt.platform.os === "android") {
+    if (Qt.platform.os === "android" || Qt.platform.os === "ios") {
         // No separators at all on Android (user's own explicit choice,
         // 2026-09-19): a phone-width toolbar wraps onto several rows
         // (see MainToolBar.qml's own row-wrap logic), where a separator
@@ -177,7 +177,7 @@ var mpcControlBar = [
 function defaultControlBarFor(gui) {
     if (gui === "Mini") return miniControlBar;
     if (gui === "Mpc") return mpcControlBar;
-    if (Qt.platform.os === "android") return androidControlBar;
+    if (Qt.platform.os === "android" || Qt.platform.os === "ios") return androidControlBar;
     return defaultControlBar;
 }
 

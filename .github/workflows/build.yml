@@ -298,3 +298,38 @@ jobs:
         # embedded-CPython and pythonyoutuberesolver.cpp sources).
         shell: bash
         run: cmake --build build-android --target vivace --parallel 2
+
+  # iOS: a compile check for the Simulator, without code signing. Device
+  # builds are signed locally with your own Apple Developer account (see
+  # the iOS comment in CMakeLists.txt), so no job publishes an iOS app.
+  # The ios kit is cross-compiled and needs the macos kit as its host Qt.
+  # The ios kit has only an x86_64 Simulator slice, so the Simulator build
+  # is x86_64 (it runs under Rosetta on an Apple silicon Mac).
+  build-ios:
+    runs-on: macos-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install the host Qt (macos kit)
+        uses: ./.github/actions/install-qt-kit
+        with:
+          kit: macos
+          env-var: QT_HOST_ROOT
+          add-to-path: 'false'
+
+      - name: Install the iOS Qt (ios kit)
+        uses: ./.github/actions/install-qt-kit
+        with:
+          kit: ios
+          add-to-path: 'false'
+
+      - name: Configure
+        run: |
+          "$QT_ROOT_DIR/bin/qt-cmake" -S . -B build-ios -G Xcode \
+            -DQT_HOST_PATH="$QT_HOST_ROOT"
+
+      - name: Build
+        run: |
+          cmake --build build-ios --config Release -- \
+            -sdk iphonesimulator -arch x86_64 CODE_SIGNING_ALLOWED=NO

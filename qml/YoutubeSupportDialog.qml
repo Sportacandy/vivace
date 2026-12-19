@@ -40,12 +40,12 @@ Window {
     // fixed/content-driven desktop size (see PreferencesDialog.qml's own
     // comment for why -- no guessed-constant margin, real SafeArea inset
     // used on the content layout below instead).
-    width: Qt.platform.os === "android" && transientParent
+    width: Theme.mobile && transientParent
            ? transientParent.width : 480
-    height: Qt.platform.os === "android" && transientParent
+    height: Theme.mobile && transientParent
             ? transientParent.height : contentCol.implicitHeight + 24
-    minimumWidth: Qt.platform.os === "android" ? 0 : 380
-    minimumHeight: Qt.platform.os === "android" ? 0 : contentCol.implicitHeight + 24
+    minimumWidth: Theme.mobile ? 0 : 380
+    minimumHeight: Theme.mobile ? 0 : contentCol.implicitHeight + 24
 
     // "confirm" | "downloading" | "done" | "error"
     property string phase: "confirm"
@@ -54,7 +54,7 @@ Window {
     function openDialog() {
         dlg.phase = "confirm"
         dlg.resultText = ""
-        if (Qt.platform.os === "android") {
+        if (Theme.mobile) {
             x = 0
             y = 0
         } else if (transientParent) {

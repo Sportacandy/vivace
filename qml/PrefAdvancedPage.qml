@@ -66,7 +66,7 @@ ScrollView {
                     // itself stays visible in the TextField above (useful
                     // for e.g. ADB-based inspection) -- only the button that
                     // can't do anything meaningful is removed.
-                    visible: Qt.platform.os !== "android"
+                    visible: !Theme.mobile
                     onClicked: Qt.openUrlExternally(UiHelpers.configFolderUrl())
                 }
             }
@@ -89,7 +89,7 @@ ScrollView {
                 // on Android, which has no Windows registry at all --
                 // Qt's own QSettings there uses a plain private-storage
                 // file instead.
-                text: Qt.platform.os === "android"
+                text: Theme.mobile
                       ? qsTr("Main settings and per-file data are stored in "
                              + "the app's private storage, shown in the "
                              + "folder above.")

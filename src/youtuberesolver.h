@@ -280,11 +280,15 @@ private:
     void setBusy(bool busy);
     void setDownloading(bool downloading);
     void setInstalling(bool installing);
+    // Qt for iOS has no QProcess (QT_CONFIG(process) is off), so these
+    // process handlers exist only where yt-dlp can run.
+#if QT_CONFIG(process)
     void onFinished(int exitCode, QProcess::ExitStatus status);
     void onErrorOccurred(QProcess::ProcessError error);
     void onReadyRead();
     void finishResolve(int exitCode, QProcess::ExitStatus status);
     void finishDownload(int exitCode, QProcess::ExitStatus status);
+#endif
     void startResolve(const QString &requestUrl);
     void startDownload(const QString &requestUrl);
     // Runs the auto-update step (if due) then calls next(); calls next()

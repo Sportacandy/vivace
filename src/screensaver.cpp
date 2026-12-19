@@ -12,6 +12,8 @@
 #elif defined(Q_OS_MACOS)
 #include <IOKit/pwr_mgt/IOPMLib.h>
 #include <CoreFoundation/CoreFoundation.h>
+#elif defined(Q_OS_IOS)
+#include "iosplatform.h"
 #elif defined(Q_OS_UNIX) && !defined(Q_OS_ANDROID)
 #include <QDBusConnection>
 #include <QDBusInterface>
@@ -21,7 +23,7 @@
 ScreenSaver::ScreenSaver(QObject *parent)
     : QObject(parent)
 {
-#if defined(Q_OS_UNIX) && !defined(Q_OS_MACOS) && !defined(Q_OS_ANDROID)
+#if defined(Q_OS_UNIX) && !defined(Q_OS_MACOS) && !defined(Q_OS_ANDROID) && !defined(Q_OS_IOS)
     m_interface = new QDBusInterface(
         QStringLiteral("org.freedesktop.ScreenSaver"),
         QStringLiteral("/org/freedesktop/ScreenSaver"),
@@ -82,6 +84,20 @@ void ScreenSaver::doUninhibit()
         IOPMAssertionRelease(m_assertion);
         m_haveAssertion = false;
     }
+}
+
+#elif defined(Q_OS_IOS)
+
+// iOS dims and locks the screen after the idle time unless the app turns
+// off the idle timer.
+void ScreenSaver::doInhibit()
+{
+    IosPlatform::setIdleTimerDisabled(true);
+}
+
+void ScreenSaver::doUninhibit()
+{
+    IosPlatform::setIdleTimerDisabled(false);
 }
 
 #elif defined(Q_OS_UNIX) && !defined(Q_OS_ANDROID)

@@ -184,7 +184,7 @@ ColumnLayout {
                     // Interface page's Main window section), which would
                     // look like a live, clickable checkbox that just doesn't
                     // respond -- worse than not showing it at all.
-                    visible: Qt.platform.os !== "android"
+                    visible: !Theme.mobile
                 }
 
                 CheckBox {

@@ -23,12 +23,12 @@ Window {
     // fixed desktop size (see PreferencesDialog.qml's own comment for
     // why -- no guessed-constant margin, real SafeArea inset used on the
     // content layout below instead).
-    width: Qt.platform.os === "android" && transientParent
+    width: Theme.mobile && transientParent
            ? transientParent.width : 640
-    height: Qt.platform.os === "android" && transientParent
+    height: Theme.mobile && transientParent
             ? transientParent.height : 480
-    minimumWidth: Qt.platform.os === "android" ? 0 : 480
-    minimumHeight: Qt.platform.os === "android" ? 0 : 360
+    minimumWidth: Theme.mobile ? 0 : 480
+    minimumHeight: Theme.mobile ? 0 : 360
     color: palette.window
 
     readonly property url source: controller.player.source
@@ -44,7 +44,7 @@ Window {
         const dot = base.lastIndexOf('.')
         queryField.text = dot > 0 ? base.substring(0, dot) : base
         langField.text = Settings.preferredSubtitleLanguage
-        if (Qt.platform.os === "android") {
+        if (Theme.mobile) {
             x = 0
             y = 0
         }

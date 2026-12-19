@@ -135,6 +135,16 @@ void ProcessTree::killTree(int timeoutMs)
         CloseHandle(h);
 }
 
+#elif !QT_CONFIG(process)
+
+// iOS: Qt has no QProcess there, so nothing ever starts a process. Code that
+// holds a ProcessTree still compiles and links.
+ProcessTree::ProcessTree(QProcess *process, OnRelease /*onRelease*/) : m_process(process) {}
+
+ProcessTree::~ProcessTree() = default;
+
+void ProcessTree::killTree(int /*timeoutMs*/) {}
+
 #else // Unix
 
 // OnRelease has no effect here: releasing never kills anything on Unix.

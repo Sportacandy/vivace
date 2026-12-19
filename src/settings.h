@@ -770,8 +770,9 @@ public:
     // that platform regardless of the stored value, so every consumer
     // (Main.qml's startup logic, the Preferences checkbox, snapshot/
     // restore) sees the same forced answer with a single change here.
+    // iOS has no windowed mode either, so it gets the same override.
     bool startInFullscreen() const {
-#ifdef Q_OS_ANDROID
+#if defined(Q_OS_ANDROID) || defined(Q_OS_IOS)
         return true;
 #else
         return m_startInFullscreen;
@@ -869,8 +870,9 @@ public:
     // affordance on a small screen. Only meaningful now that the toolbar
     // itself has been built out enough to stand alone -- see the toolbar
     // row-wrap/editable-layout work earlier in this project's history.
+    // The same applies to iOS.
     bool showMenuBar() const {
-#ifdef Q_OS_ANDROID
+#if defined(Q_OS_ANDROID) || defined(Q_OS_IOS)
         return false;
 #else
         return m_showMenuBar;

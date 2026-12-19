@@ -41,6 +41,10 @@
 #include "singleinstance.h"
 #include "windowplacementguard.h"
 
+#ifdef Q_OS_IOS
+#include "iosplatform.h"
+#endif
+
 #ifdef VIVACE_HAVE_ANDROID_YOUTUBE_LOGIN
 #include <QtWebView>
 #endif
@@ -398,9 +402,14 @@ int main(int argc, char *argv[])
 
     installFileLogger(); // capture Qt/QML warnings to a file for troubleshooting
 
-#ifndef Q_OS_ANDROID
+#if !defined(Q_OS_ANDROID) && !defined(Q_OS_IOS)
     // Keep every window's title bar on screen (see windowplacementguard.h).
     app.installEventFilter(new WindowPlacementGuard(&app));
+#endif
+
+#ifdef Q_OS_IOS
+    // Play audio when the Ring/Silent switch is set to silent.
+    IosPlatform::configureAudioSession();
 #endif
 
     // UI language: the ui/language setting ("" = follow the system's *display*

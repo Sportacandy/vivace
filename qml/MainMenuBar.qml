@@ -488,7 +488,7 @@ MenuBar {
             // with "Cannot assign to non-existent property"), so disable
             // it instead -- matching the same "disable, don't hide"
             // precedent already used for the Deinterlace submenu above.
-            enabled: Qt.platform.os !== "android"
+            enabled: !Theme.mobile
             text: qsTr("&Fullscreen")
             icon.source: Theme.icon("fullscreen")
             shortcut: Shortcuts.sequences["fullscreen"]
@@ -1056,7 +1056,7 @@ MenuBar {
             // version, matching the Fullscreen action's own fix above;
             // disabling also matches this project's established "disable,
             // don't hide" precedent for platform-inapplicable items).
-            enabled: Qt.platform.os !== "android"
+            enabled: !Theme.mobile
             text: qsTr("S&how icon in system tray")
             checkable: true
             checked: Settings.showTrayIcon

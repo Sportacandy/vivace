@@ -89,7 +89,7 @@ ColumnLayout {
             qsTr("Interface"), qsTr("Text"), qsTr("Seeking"),
             qsTr("Instances"), qsTr("Fullscreen"), qsTr("Privacy")
         ]
-        readonly property var pageIndices: Qt.platform.os === "android"
+        readonly property var pageIndices: Theme.mobile
                 ? [0, 1, 2, 5]
                 : [0, 1, 2, 3, 4, 5]
         Repeater {
@@ -129,7 +129,7 @@ ColumnLayout {
                     // identical finding for the YouTube tab), so disabling
                     // this section would just look broken instead of
                     // unavailable.
-                    visible: Qt.platform.os !== "android"
+                    visible: !Theme.mobile
 
                     ColumnLayout {
                         anchors.fill: parent
@@ -288,7 +288,7 @@ ColumnLayout {
                         // hidden outright, matching this project's
                         // established pattern for a setting that's still
                         // conceptually "there" but forced to one value.
-                        enabled: Qt.platform.os !== "android"
+                        enabled: !Theme.mobile
                         onToggled: {
                             if (!checked && menuBarOffWouldStrandPreferences()) {
                                 ToolTip.show(qsTr("Can't turn off: Preferences isn't on "

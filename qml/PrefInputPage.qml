@@ -221,18 +221,18 @@ ColumnLayout {
         // transientParent exactly (no guessed-constant subtraction -- see
         // SafeArea-based content margins instead), so simply matching its
         // height here is correct.
-        width: Qt.platform.os === "android" && transientParent
+        width: Theme.mobile && transientParent
                ? transientParent.width : 380
-        height: Qt.platform.os === "android" && transientParent
+        height: Theme.mobile && transientParent
                 ? transientParent.height : capCol.implicitHeight + 24
-        minimumWidth: Qt.platform.os === "android" ? 0 : 320
+        minimumWidth: Theme.mobile ? 0 : 320
 
         function begin(id, label) {
             targetId = id
             targetLabel = label
             pending = Shortcuts.sequence(id)
             conflictId = ""
-            if (Qt.platform.os === "android") {
+            if (Theme.mobile) {
                 x = 0
                 y = 0
             } else if (transientParent) {

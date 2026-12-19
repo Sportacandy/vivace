@@ -28,6 +28,7 @@
 
 YoutubeResolver::YoutubeResolver(QObject *parent) : QObject(parent)
 {
+#if QT_CONFIG(process)
     m_process = new QProcess(this);
     m_processTree = std::make_unique<ProcessTree>(m_process);
     connect(m_process, &QProcess::finished, this, &YoutubeResolver::onFinished);
@@ -35,10 +36,12 @@ YoutubeResolver::YoutubeResolver(QObject *parent) : QObject(parent)
             &YoutubeResolver::onErrorOccurred);
     connect(m_process, &QProcess::readyReadStandardOutput, this,
             &YoutubeResolver::onReadyRead);
+#endif
 }
 
 YoutubeResolver::~YoutubeResolver()
 {
+#if QT_CONFIG(process)
     if (m_updateProcess && m_updateProcess->state() != QProcess::NotRunning) {
         m_updateProcessTree->killTree();
         m_updateProcess->kill();
@@ -49,6 +52,7 @@ YoutubeResolver::~YoutubeResolver()
         m_process->kill();
         m_process->waitForFinished(1000);
     }
+#endif
 }
 
 void YoutubeResolver::setYtdlPath(const QString &path)
@@ -206,6 +210,7 @@ void YoutubeResolver::recordAutoUpdateCheck()
 
 void YoutubeResolver::maybeAutoUpdateThen(const std::function<void()> &next)
 {
+#if QT_CONFIG(process)
     if (!isAutoUpdateDue()) {
         next();
         return;
@@ -234,6 +239,9 @@ void YoutubeResolver::maybeAutoUpdateThen(const std::function<void()> &next)
     // install that rejects -U) are ignored by finish() above -- resolve()/
     // download() proceed with whatever version is already installed.
     m_updateProcess->start(m_ytdlPath, { QStringLiteral("-U") });
+#else
+    next();
+#endif
 }
 
 bool YoutubeResolver::isSupportedUrl(const QString &url)
@@ -301,6 +309,7 @@ void YoutubeResolver::resolve(const QString &pageUrl)
 
 void YoutubeResolver::startResolve(const QString &requestUrl)
 {
+#if QT_CONFIG(process)
     m_op = Op::Resolve;
     m_process->setProcessChannelMode(QProcess::SeparateChannels);
 
@@ -327,6 +336,11 @@ void YoutubeResolver::startResolve(const QString &requestUrl)
     args << potProviderExtractorArgs();
     args << requestUrl;
     m_process->start(m_ytdlPath, args);
+#else
+    Q_UNUSED(requestUrl)
+    setBusy(false);
+    emit failed(tr("YouTube playback is not available on this platform."));
+#endif
 }
 
 void YoutubeResolver::download(const QString &pageUrl)
@@ -364,6 +378,7 @@ void YoutubeResolver::download(const QString &pageUrl)
 
 void YoutubeResolver::startDownload(const QString &requestUrl)
 {
+#if QT_CONFIG(process)
     const QString dir = cacheDir();
 
     // Prefer H.264 video + m4a audio: those merge into MP4 as a clean remux that
@@ -416,6 +431,12 @@ void YoutubeResolver::startDownload(const QString &requestUrl)
     m_op = Op::Download;
     m_process->setProcessChannelMode(QProcess::MergedChannels); // progress lines
     m_process->start(m_ytdlPath, args);
+#else
+    Q_UNUSED(requestUrl)
+    setBusy(false);
+    setDownloading(false);
+    emit failed(tr("YouTube playback is not available on this platform."));
+#endif
 }
 
 void YoutubeResolver::cancel()
@@ -424,6 +445,7 @@ void YoutubeResolver::cancel()
     // Drop the pending auto-update step, if any, WITHOUT invoking its
     // continuation (which would otherwise start the real resolve/download
     // right after this cancel).
+#if QT_CONFIG(process)
     if (m_updateProcess) {
         m_updateProcess->disconnect(this);
         if (m_updateProcess->state() != QProcess::NotRunning) {
@@ -452,6 +474,7 @@ void YoutubeResolver::cancel()
         m_process->kill();
         m_process->waitForFinished(1000);
     }
+#endif
     m_op = Op::None;
     setBusy(false);
     setDownloading(false);
@@ -460,6 +483,7 @@ void YoutubeResolver::cancel()
         removeCacheFilesForId(m_downloadId);
 }
 
+#if QT_CONFIG(process)
 void YoutubeResolver::onReadyRead()
 {
     if (m_op != Op::Download)
@@ -555,6 +579,7 @@ void YoutubeResolver::finishDownload(int exitCode, QProcess::ExitStatus status)
     emit failed(tr("yt-dlp produced no file (exit code %1). If this is an HD "
                    "video, check the ffmpeg and Deno paths.").arg(exitCode));
 }
+#endif // QT_CONFIG(process)
 
 // Matches the FINAL merged output "…[<id>].<ext>" — the id followed by exactly
 // one extension. Deliberately excludes yt-dlp's intermediates
@@ -681,6 +706,7 @@ void YoutubeResolver::ensureThumbnail(const QString &videoPath) const
 void YoutubeResolver::frameGrabThumbnail(const QString &videoPath,
                                          const QString &jpgPath) const
 {
+#if QT_CONFIG(process)
     // Grab one frame at the configured offset (default past typical black
     // intros). Detached: playback isn't delayed and the image is ready by the
     // time the cache browser is opened.
@@ -693,6 +719,10 @@ void YoutubeResolver::frameGrabThumbnail(const QString &videoPath,
                               QStringLiteral("-q:v"), QStringLiteral("3"),
                               QStringLiteral("-update"), QStringLiteral("1"),
                               jpgPath });
+#else
+    Q_UNUSED(videoPath)
+    Q_UNUSED(jpgPath)
+#endif
 }
 
 bool YoutubeResolver::isImageMostlyBlack(const QString &path)
@@ -1071,6 +1101,7 @@ void YoutubeResolver::potProviderRunProcess(const QString &program, const QStrin
                                             const QString &workingDir,
                                             const std::function<void()> &onSuccess)
 {
+#if QT_CONFIG(process)
     auto *process = new QProcess(this);
     process->setWorkingDirectory(workingDir);
     process->setProcessChannelMode(QProcess::MergedChannels);
@@ -1101,6 +1132,13 @@ void YoutubeResolver::potProviderRunProcess(const QString &program, const QStrin
                 onSuccess();
             });
     process->start(program, args);
+#else
+    Q_UNUSED(args)
+    Q_UNUSED(workingDir)
+    Q_UNUSED(onSuccess)
+    Q_UNUSED(program)
+    potProviderFail(tr("YouTube playback is not available on this platform."));
+#endif
 }
 
 void YoutubeResolver::installOrUpdatePotProvider()

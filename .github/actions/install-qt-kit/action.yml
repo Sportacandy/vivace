@@ -8,8 +8,8 @@ inputs:
   kit:
     description: >-
       The kit: msvc2022_64, mingw1310_64, gcc_64, gcc_arm64 (Debian 12),
-      gcc_arm64_ubuntu (Ubuntu 24.04), macos, android_arm64_v8a, or
-      android_x86_64.
+      gcc_arm64_ubuntu (Ubuntu 24.04), macos, ios, android_arm64_v8a, or
+      android_x86_64. The ios kit also needs the macos kit, as its host Qt.
     required: true
   qt-version:
     description: The Qt version of the kit.
@@ -60,6 +60,7 @@ runs:
           gcc_arm64) name=linux_arm64; ext=tar.xz ;;
           gcc_arm64_ubuntu) name=linux_arm64_ubuntu; ext=tar.xz ;;
           macos) name=macos_arm64; ext=tar.xz ;;
+          ios) name=ios; ext=tar.xz ;;
           *) echo "::error::Unknown kit: $KIT"; exit 1 ;;
         esac
         archive="qt-$QT_VERSION-oss-self-built-$name.$ext"

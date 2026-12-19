@@ -78,9 +78,11 @@ signals:
 
 private:
     void setBusy(bool busy);
+#if QT_CONFIG(process) // Qt for iOS has no QProcess
     void onFinished(int exitCode, QProcess::ExitStatus status);
     void onErrorOccurred(QProcess::ProcessError error);
     void onReadyRead();
+#endif
     QString newestOutputFile() const;
     static bool isMediaFile(const QString &fileName);
 

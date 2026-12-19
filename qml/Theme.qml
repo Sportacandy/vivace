@@ -34,6 +34,13 @@ QtObject {
     // fill and light on the dark fill.
     readonly property color highlight: dark ? "#1d545c" : "#cce8ff"
 
+    // True on the touch platforms (Android and iOS). They share the phone and
+    // tablet UI: always fullscreen, no menu bar, dialogs that fill the
+    // window, tap zones for the bars. Checks for an Android-only feature (the
+    // embedded-Python YouTube resolver, the Android WebView login) still test
+    // Qt.platform.os === "android".
+    readonly property bool mobile: Qt.platform.os === "android" || Qt.platform.os === "ios"
+
     readonly property string base: "qrc:/qt/qml/Vivace/icons/"
 
     function icon(name) {

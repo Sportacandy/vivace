@@ -30,12 +30,12 @@ Window {
     // fixed desktop size (see PreferencesDialog.qml's own comment for
     // why -- no guessed-constant margin, real SafeArea inset used on the
     // content layout below instead).
-    width: Qt.platform.os === "android" && transientParent
+    width: Theme.mobile && transientParent
            ? transientParent.width : 620
-    height: Qt.platform.os === "android" && transientParent
+    height: Theme.mobile && transientParent
             ? transientParent.height : 520
-    minimumWidth: Qt.platform.os === "android" ? 0 : 480
-    minimumHeight: Qt.platform.os === "android" ? 0 : 380
+    minimumWidth: Theme.mobile ? 0 : 480
+    minimumHeight: Theme.mobile ? 0 : 380
     color: palette.window
 
     function openFor(titleText, captionText, iconSource, model) {
@@ -45,7 +45,7 @@ Window {
         favorites = model
         path = ""
         listView.currentIndex = -1
-        if (Qt.platform.os === "android") {
+        if (Theme.mobile) {
             x = 0
             y = 0
         } else if (transientParent) {

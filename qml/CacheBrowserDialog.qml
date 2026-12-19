@@ -44,12 +44,12 @@ Window {
     // fixed desktop size (see PreferencesDialog.qml's own comment for
     // why -- no guessed-constant margin, real SafeArea inset used on the
     // content layout below instead).
-    width: Qt.platform.os === "android" && transientParent
+    width: Theme.mobile && transientParent
            ? transientParent.width : 820
-    height: Qt.platform.os === "android" && transientParent
+    height: Theme.mobile && transientParent
             ? transientParent.height : 560
-    minimumWidth: Qt.platform.os === "android" ? 0 : 560
-    minimumHeight: Qt.platform.os === "android" ? 0 : 360
+    minimumWidth: Theme.mobile ? 0 : 560
+    minimumHeight: Theme.mobile ? 0 : 360
     color: palette.window
 
     property var allEntries: []
@@ -131,7 +131,7 @@ Window {
         filterField.clear()
         selected = {}
         reload()
-        if (Qt.platform.os === "android") {
+        if (Theme.mobile) {
             x = 0
             y = 0
         } else if (transientParent) {
@@ -181,17 +181,17 @@ Window {
         // `dialog`, which now fills its own transientParent EXACTLY (no
         // guessed-constant subtraction -- see SafeArea-based content
         // margins instead), so simply matching its height here is correct.
-        width: Qt.platform.os === "android" && transientParent
+        width: Theme.mobile && transientParent
                ? transientParent.width : 380
-        height: Qt.platform.os === "android" && transientParent
+        height: Theme.mobile && transientParent
                 ? transientParent.height : mcCol.implicitHeight + 24
-        minimumWidth: Qt.platform.os === "android" ? 0 : 320
+        minimumWidth: Theme.mobile ? 0 : 320
 
         property bool moveChosen: false
 
         function openDialog() {
             moveChosen = false
-            if (Qt.platform.os === "android") {
+            if (Theme.mobile) {
                 x = 0
                 y = 0
             } else if (transientParent) {

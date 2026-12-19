@@ -28,6 +28,8 @@ constexpr auto kDefaultDownloadUrl = "https://github.com/Sportacandy/vivace/rele
 constexpr auto kPlatformKey = "windows";
 #elif defined(Q_OS_MACOS)
 constexpr auto kPlatformKey = "macos";
+#elif defined(Q_OS_IOS)
+constexpr auto kPlatformKey = "ios";
 #else
 constexpr auto kPlatformKey = "linux";
 #endif
