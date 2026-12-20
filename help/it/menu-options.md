@@ -21,6 +21,10 @@ Il menu **Opzioni** contiene le preferenze e la configurazione dell'interfaccia.
     salta questo sottotitolo automatico quando la sua lingua corrisponde
     alla traccia audio effettivamente selezionata — utile se capisci già
     l'audio e non vuoi che un sottotitolo nella stessa lingua distragga.
+    Quando un file ha una traccia di sottotitoli bitmap e una traccia di
+    sottotitoli di testo nella stessa lingua, ad esempio un MP4 creato
+    da una registrazione TV, Vivace sceglie la traccia bitmap. La
+    traccia bitmap conserva la posizione e il colore dei sottotitoli.
   - **Rete** include le schede OpenSubtitles, YouTube, Proxy e Cast; **Proxy**
     configura un proxy HTTP o SOCKS5 facoltativo, applicato a tutta
     l'applicazione (ricerca OpenSubtitles, controllo aggiornamenti e, solo per

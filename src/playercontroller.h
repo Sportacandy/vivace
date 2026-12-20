@@ -886,6 +886,9 @@ private:
     QElapsedTimer m_videoClock;
     QTimer m_videoDelayTimer;
     QList<ChapterParse::Chapter> m_chapters; // parsed file chapters
+    // One entry per subtitle track of the local file, true for a bitmap
+    // track (MediaContainer::subtitleTrackBitmapFlags()).
+    QList<bool> m_subtitleTrackBitmapFlags;
     QList<SubtitleCue> m_externalSubs;
     QString m_currentSubtitleText;
     int m_subtitleDelayMs = 0;

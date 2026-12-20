@@ -4,6 +4,7 @@
 */
 
 #include "playercontroller.h"
+#include "mediacontainer.h"
 
 #include <algorithm>
 #include <chrono>
@@ -251,9 +252,13 @@ QString blurayAudioCodecName(quint8 codingType)
 }
 
 // First track whose language matches one of the user's comma-separated
-// preferences (codes like "ja" or names like "Japanese"), or -1.
+// preferences (codes like "ja" or names like "Japanese"), or -1. When
+// `preferred` is given (one entry per track), a matching track with a true
+// entry wins over an earlier match of the same language: for example, a
+// bitmap subtitle track over a text track with the same captions.
 int findTrackByLanguages(const QList<QMediaMetaData> &tracks,
-                         const QString &languagesCsv)
+                         const QString &languagesCsv,
+                         const QList<bool> &preferred = {})
 {
     static const QRegularExpression separators(
             QStringLiteral("[,;\\s]+"));
@@ -267,14 +272,21 @@ int findTrackByLanguages(const QList<QMediaMetaData> &tracks,
         if (locale.language() != QLocale::C)
             wantedName = QLocale::languageToString(locale.language()).toLower();
 
+        int firstMatch = -1;
         for (qsizetype i = 0; i < tracks.size(); ++i) {
             const QString lang =
                     tracks.at(i).stringValue(QMediaMetaData::Language).toLower();
             if (lang.isEmpty())
                 continue;
-            if (lang == wanted || lang == wantedName)
+            if (lang != wanted && lang != wantedName)
+                continue;
+            if (preferred.value(i, false))
                 return int(i);
+            if (firstMatch < 0)
+                firstMatch = int(i);
         }
+        if (firstMatch >= 0)
+            return firstMatch;
     }
     return -1;
 }
@@ -750,10 +762,14 @@ PlayerController::PlayerController(QObject *parent)
         // streams -- both keep their own chapter lists, see blurayChapters()/
         // dvdChapters(), populated independently of this handler).
         m_chapters.clear();
+        m_subtitleTrackBitmapFlags.clear();
         if (!m_dvdDevice && !m_blurayDevice) {
             const QUrl url = m_player->source();
-            if (url.isLocalFile())
+            if (url.isLocalFile()) {
                 m_chapters = ChapterParse::chapters(url.toLocalFile());
+                m_subtitleTrackBitmapFlags =
+                        MediaContainer::subtitleTrackBitmapFlags(url.toLocalFile());
+            }
         }
         emit chaptersChanged();
     });
@@ -4821,8 +4837,18 @@ void PlayerController::selectPreferredTracks()
             if (index >= 0)
                 candidateLanguage = subLangs.value(index);
         } else {
+            // Prefer a bitmap subtitle track over a text track in the same
+            // language: a recording converted with both keeps the caption
+            // position and color only in the bitmap track. The flags are
+            // used only when their count matches Qt's track list, so a
+            // container that the probe reads differently from FFmpeg
+            // falls back to the first match.
             const auto subtitleTracks = m_player->subtitleTracks();
-            index = findTrackByLanguages(subtitleTracks, m_preferredSubtitleLanguages);
+            const QList<bool> bitmapFlags =
+                    m_subtitleTrackBitmapFlags.size() == subtitleTracks.size()
+                    ? m_subtitleTrackBitmapFlags : QList<bool>();
+            index = findTrackByLanguages(subtitleTracks, m_preferredSubtitleLanguages,
+                                         bitmapFlags);
             if (index >= 0 && index < subtitleTracks.size())
                 candidateLanguage =
                         subtitleTracks.at(index).stringValue(QMediaMetaData::Language);

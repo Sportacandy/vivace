@@ -214,6 +214,8 @@ qt_add_qml_module(vivace
         src/filesettings.h src/filesettings.cpp
         src/bookmarks.h src/bookmarks.cpp
         src/chapterparser.h src/chapterparser.cpp
+        src/containerio_p.h
+        src/mediacontainer.h src/mediacontainer.cpp
         src/mediacontrols.h src/mediacontrols.cpp
         src/opensubtitlesclient.h src/opensubtitlesclient.cpp
         src/networkproxy.h src/networkproxy.cpp

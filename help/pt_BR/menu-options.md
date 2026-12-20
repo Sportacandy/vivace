@@ -19,6 +19,10 @@ O menu **Opções** contém as preferências e a configuração da interface.
     um idioma preferido** ignora essa legenda automática quando seu idioma
     corresponder à faixa de áudio realmente selecionada — útil se você já
     entende o áudio e não quer uma legenda no mesmo idioma distraindo.
+    Quando um arquivo tem uma faixa de legendas bitmap e uma faixa de
+    legendas de texto no mesmo idioma, por exemplo um MP4 criado a
+    partir de uma gravação de TV, o Vivace escolhe a faixa bitmap. A
+    faixa bitmap mantém a posição e a cor das legendas.
   - **Rede** tem as abas OpenSubtitles, YouTube, Proxy e Transmissão; **Proxy**
     configura um proxy HTTP ou SOCKS5 opcional, aplicado a todo o aplicativo
     (busca no OpenSubtitles, verificação de atualizações e, somente com HTTP,

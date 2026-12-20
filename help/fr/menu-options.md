@@ -21,6 +21,10 @@ Le menu **Options** contient les préférences et la configuration de l'interfac
     automatique lorsque sa langue correspond à la piste audio réellement
     sélectionnée — utile si vous comprenez déjà l'audio et ne voulez pas
     qu'un sous-titre dans la même langue détourne votre attention.
+    Quand un fichier a une piste de sous-titres bitmap et une piste de
+    sous-titres texte dans la même langue, par exemple un MP4 créé à
+    partir d'un enregistrement TV, Vivace choisit la piste bitmap. La
+    piste bitmap conserve la position et la couleur des sous-titres.
   - **Réseau** propose les onglets OpenSubtitles, YouTube, Proxy et Diffusion ;
     **Proxy** configure un proxy HTTP ou SOCKS5 facultatif, appliqué à toute
     l'application (recherche OpenSubtitles, vérification des mises à jour et,

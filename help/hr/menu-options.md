@@ -19,6 +19,9 @@ Izbornik **Opcije** sadrži postavke i konfiguraciju sučelja.
     jeziku** preskače taj automatski podnaslov kada se njegov jezik
     podudara sa stvarno odabranom audio zapisom — korisno ako već
     razumijete zvuk i ne želite da vas ometa podnaslov na istom jeziku.
+    Kada datoteka ima bitmapni i tekstualni zapis podnaslova na istom
+    jeziku, na primjer MP4 izrađen iz TV snimke, Vivace odabire bitmapni
+    zapis. Bitmapni zapis zadržava položaj i boju podnaslova.
   - **Mreža** sadrži kartice OpenSubtitles, YouTube, Proxy i Emitiranje;
     **Proxy** postavlja neobavezni HTTP ili SOCKS5 proxy koji vrijedi za
     cijelu aplikaciju (pretraga OpenSubtitles, provjera ažuriranja i — samo

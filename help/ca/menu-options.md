@@ -21,6 +21,10 @@ El menú **Opcions** conté les preferències i la configuració de la interfíc
     automàtic quan el seu idioma coincideix amb la pista d'àudio realment
     seleccionada — útil si ja enteneu l'àudio i no voleu que un subtítol en
     el mateix idioma distregui l'atenció.
+    Quan un fitxer té una pista de subtítols de mapa de bits i una pista
+    de subtítols de text en el mateix idioma, per exemple un MP4 creat a
+    partir d'un enregistrament de TV, Vivace tria la pista de mapa de
+    bits. Aquesta pista conserva la posició i el color dels subtítols.
   - **Xarxa** té les pestanyes OpenSubtitles, YouTube, Proxy i Transmissió;
     **Proxy** configura un servidor intermediari HTTP o SOCKS5 opcional,
     aplicat a tota l'aplicació (cerca a OpenSubtitles, comprovació

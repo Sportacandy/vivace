@@ -21,6 +21,10 @@ A **Beállítások** menü tartalmazza a beállításokat és a felület konfigu
     ezt az automatikus feliratot, ha annak nyelve megegyezik a ténylegesen
     kiválasztott hangsávval — hasznos, ha már érti a hangot, és nem
     szeretné, hogy egy azonos nyelvű felirat elvonja a figyelmét.
+    Ha egy fájlban azonos nyelvű bittérképes és szöveges feliratsáv is
+    van, például egy tévéfelvételből készült MP4-ben, a Vivace a
+    bittérképes sávot választja. A bittérképes sáv megőrzi a feliratok
+    helyzetét és színét.
   - A **Hálózat** oldal az OpenSubtitles, YouTube, Proxy és Átküldés füleket
     tartalmazza; a **Proxy** fül egy opcionális HTTP- vagy SOCKS5-proxyt
     állít be, amely az egész alkalmazásra érvényes (OpenSubtitles-keresés,

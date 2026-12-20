@@ -20,6 +20,10 @@
     parçasıyla eşleştiğinde bu otomatik altyazıyı atlar — sesi zaten
     anlıyorsanız ve aynı dildeki bir altyazının dikkatinizi dağıtmasını
     istemiyorsanız kullanışlıdır.
+    Bir dosyada aynı dilde bir bitmap altyazı izi ve bir metin altyazı
+    izi varsa, örneğin bir TV kaydından oluşturulmuş bir MP4'te, Vivace
+    bitmap izini seçer. Bitmap izi altyazıların konumunu ve rengini
+    korur.
   - **Ağ** sekmesinde OpenSubtitles, YouTube, Vekil Sunucu ve Yayınlama
     sekmeleri bulunur; **Vekil Sunucu** sekmesi, uygulama genelinde geçerli
     isteğe bağlı bir HTTP veya SOCKS5 vekil sunucusu ayarlar (OpenSubtitles

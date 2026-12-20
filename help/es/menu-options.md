@@ -21,6 +21,11 @@ El menú **Opciones** contiene las preferencias y la configuración de la interf
     cuando su idioma coincide con la pista de audio realmente seleccionada
     — útil si ya entiendes el audio y no quieres que un subtítulo en el
     mismo idioma te distraiga.
+    Cuando un archivo tiene una pista de subtítulos de mapa de bits y
+    una pista de subtítulos de texto en el mismo idioma, por ejemplo un
+    MP4 creado a partir de una grabación de TV, Vivace elige la pista de
+    mapa de bits. Esa pista conserva la posición y el color de los
+    subtítulos.
   - **Red** tiene las pestañas OpenSubtitles, YouTube, Proxy y Transmisión;
     **Proxy** configura un proxy HTTP o SOCKS5 opcional aplicado a toda la
     aplicación (búsqueda en OpenSubtitles, la comprobación de actualizaciones

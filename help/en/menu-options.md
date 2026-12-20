@@ -18,6 +18,10 @@ The **Options** menu holds preferences and interface configuration.
     automatic subtitle when its language matches the audio track that
     actually got selected — useful if you already understand the audio and
     don't want a same-language subtitle competing for attention.
+    When a file has a bitmap subtitle track and a text subtitle track in
+    the same language, for example an MP4 made from a TV recording,
+    Vivace selects the bitmap track. The bitmap track keeps the position
+    and color of the captions.
   - **Network** has OpenSubtitles, YouTube, Proxy and Cast tabs; **Proxy**
     configures an optional HTTP or SOCKS5 proxy applied application-wide
     (OpenSubtitles search, the update check, and — HTTP only — media

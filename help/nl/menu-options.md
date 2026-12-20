@@ -21,6 +21,10 @@ Het menu **Opties** bevat de voorkeuren en de interfaceconfiguratie.
     de taal overeenkomt met het daadwerkelijk geselecteerde audiospoor —
     handig als u het audio al begrijpt en geen afleidende ondertiteling in
     dezelfde taal wilt.
+    Als een bestand een bitmap-ondertitelspoor en een
+    tekst-ondertitelspoor in dezelfde taal heeft, bijvoorbeeld een MP4
+    gemaakt van een tv-opname, kiest Vivace het bitmapspoor. Het
+    bitmapspoor behoudt de positie en kleur van de ondertitels.
   - **Netwerk** heeft de tabbladen OpenSubtitles, YouTube, Proxy en Casten;
     **Proxy** stelt een optionele HTTP- of SOCKS5-proxy in die
     applicatiebreed geldt (OpenSubtitles-zoekopdrachten, de update-controle

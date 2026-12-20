@@ -21,6 +21,10 @@
     automaattisen tekstityksen, kun sen kieli vastaa todellisuudessa
     valittua ääniraitaa — hyödyllinen, jos ymmärrät äänen jo etkä halua
     samankielisen tekstityksen häiritsevän.
+    Kun tiedostossa on samankielinen bittikarttatekstitysraita ja
+    tekstitekstitysraita, esimerkiksi TV-tallenteesta tehdyssä
+    MP4-tiedostossa, Vivace valitsee bittikarttaraidan. Bittikarttaraita
+    säilyttää tekstitysten sijainnin ja värin.
   - **Verkko** sisältää välilehdet OpenSubtitles, YouTube, Proxy ja Lähetys;
     **Proxy** määrittää valinnaisen HTTP- tai SOCKS5-välityspalvelimen, jota
     käytetään koko sovelluksessa (OpenSubtitles-haku, päivitystarkistus ja —

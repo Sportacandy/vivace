@@ -20,6 +20,10 @@ Menyn **Alternativ** innehåller inställningarna och gränssnittskonfiguratione
     språk matchar det ljudspår som faktiskt valdes — användbart om du
     redan förstår ljudet och inte vill att en undertext på samma språk ska
     distrahera.
+    När en fil har ett bitmappsundertextspår och ett textundertextspår
+    på samma språk, till exempel en MP4 skapad från en TV-inspelning,
+    väljer Vivace bitmappsspåret. Bitmappsspåret behåller undertexternas
+    position och färg.
   - **Nätverk** har flikarna OpenSubtitles, YouTube, Proxy och Casta; **Proxy**
     ställer in en valfri HTTP- eller SOCKS5-proxy som gäller för hela
     programmet (OpenSubtitles-sökning, uppdateringskontroll och — endast för

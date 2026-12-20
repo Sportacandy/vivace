@@ -22,6 +22,10 @@ Das Menü **Optionen** enthält Einstellungen und die Oberflächenkonfiguration.
     tatsächlich ausgewählten Audiospur übereinstimmt — nützlich, wenn Sie
     die Audiospur bereits verstehen und keinen ablenkenden Untertitel in
     derselben Sprache möchten.
+    Hat eine Datei eine Bitmap-Untertitelspur und eine
+    Text-Untertitelspur in derselben Sprache, zum Beispiel eine MP4 aus
+    einer TV-Aufnahme, wählt Vivace die Bitmap-Spur. Die Bitmap-Spur
+    behält Position und Farbe der Untertitel.
   - **Netzwerk** enthält die Reiter OpenSubtitles, YouTube, Proxy und
     Übertragung; **Proxy** richtet einen optionalen HTTP- oder SOCKS5-Proxy
     ein, der anwendungsweit gilt (OpenSubtitles-Suche, Update-Prüfung sowie

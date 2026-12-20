@@ -22,6 +22,10 @@ each get their own entry instead.
   Before, they showed as plain white text at the bottom of the video.
   On Linux, the captions need a Japanese font, for example from the
   `fonts-noto-cjk` package.
+- When an MP4 or Matroska file has a bitmap subtitle track and a text
+  subtitle track in the same preferred language, Vivace now selects the
+  bitmap track by default. The bitmap track keeps the position and color
+  of the captions. Before, Vivace selected the first track that matched.
 
 ### Fixed
 - The Android APK from CI can be installed. It had no signature before;

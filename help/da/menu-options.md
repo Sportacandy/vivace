@@ -20,6 +20,10 @@ Menuen **Indstillinger** indeholder indstillingerne og grænsefladekonfiguration
     når dens sprog matcher det lydspor, der faktisk blev valgt — nyttigt,
     hvis du allerede forstår lyden og ikke ønsker en undertekst på samme
     sprog, der distraherer.
+    Når en fil har et bitmap-undertekstspor og et tekst-undertekstspor
+    på samme sprog, for eksempel en MP4 lavet ud fra en tv-optagelse,
+    vælger Vivace bitmap-sporet. Bitmap-sporet bevarer underteksternes
+    placering og farve.
   - **Netværk** har fanerne OpenSubtitles, YouTube, Proxy og Udsendelse;
     **Proxy** konfigurerer en valgfri HTTP- eller SOCKS5-proxy, der gælder
     for hele programmet (OpenSubtitles-søgning, opdateringstjek og — kun for

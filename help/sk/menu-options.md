@@ -19,6 +19,9 @@ Ponuka **Možnosti** obsahuje nastavenia a konfiguráciu rozhrania.
     preskočí tieto automatické titulky, ak sa ich jazyk zhoduje so
     skutočne vybranou zvukovou stopou — užitočné, ak zvuku už rozumiete a
     nechcete, aby titulky v rovnakom jazyku odvádzali pozornosť.
+    Ak má súbor bitmapovú a textovú stopu titulkov v rovnakom jazyku,
+    napríklad MP4 vytvorené z televízneho záznamu, Vivace vyberie
+    bitmapovú stopu. Bitmapová stopa zachováva polohu a farbu titulkov.
   - **Sieť** obsahuje karty OpenSubtitles, YouTube, Proxy a Prenos; **Proxy**
     nastavuje voliteľnú HTTP alebo SOCKS5 proxy platnú pre celú aplikáciu
     (vyhľadávanie OpenSubtitles, kontrolu aktualizácií a — iba pri HTTP —
