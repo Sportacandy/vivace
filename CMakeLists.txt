@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.24)
 
-project(vivace VERSION 0.7.2 LANGUAGES CXX C)
+project(vivace VERSION 0.8.0 LANGUAGES CXX C)
 
 find_package(Qt6 6.11 REQUIRED COMPONENTS Quick QuickControls2 Multimedia LabsPlatform Network ShaderTools LinguistTools Sql)
 qt_standard_project_setup(REQUIRES 6.11)
@@ -385,7 +385,7 @@ set_target_properties(vivace PROPERTIES
     # what the OS reads from the bundle before/around that). Only changes the
     # menu-bar/Get Info name; the file in Finder stays vivace.app.
     MACOSX_BUNDLE_BUNDLE_NAME "Vivace"
-    # The full version (0.7.2) on macOS and iOS: without these, Qt sets
+    # The full version (0.8.0) on macOS and iOS: without these, Qt sets
     # CFBundleShortVersionString to major.minor only (0.7), which Finder's
     # Get Info, the About box of the macOS app menu and iOS show.
     MACOSX_BUNDLE_SHORT_VERSION_STRING "${PROJECT_VERSION}"

@@ -11,6 +11,8 @@ each get their own entry instead.
 
 ## [Unreleased]
 
+## [0.8.0] — 2026-12-20
+
 ### Added
 - An unsigned iOS build (`Vivace-ios-arm64-unsigned.ipa`) for developers,
   untested on real devices. Sign it with your own Apple ID before you

@@ -17,6 +17,14 @@ is also published from the tip of `main` between tagged releases. See
 
 ## Status
 
+**v0.8.0** — On Windows, macOS, and Linux, ARIB captions in TS
+recordings show as images with the position, color, and ruby
+(furigana) of the broadcast. When a file has a bitmap subtitle track
+and a text subtitle track in the same language, Vivace selects the
+bitmap track. A double-click on a playlist row now always plays that
+row. CI now signs the Android APK, and an unsigned iOS build is
+available for developers. See CHANGELOG.md for details.
+
 **v0.7.2** — ARIB captions in TS recordings no longer show formatting
 tags such as `{\an7}` or `{\pos(...)}` as part of the caption text. Ruby
 (furigana) over the captions is no longer shown. See CHANGELOG.md for

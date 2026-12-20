@@ -29,7 +29,7 @@ Unicode true
 !define PROGID       "Vivace.MediaFile"
 
 !ifndef VERSION
-  !define VERSION "0.7.2"
+  !define VERSION "0.8.0"
 !endif
 !ifndef DEPLOY
   !define DEPLOY "..\packages\org.vivaceplayer.vivace\data"
