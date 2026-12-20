@@ -254,6 +254,37 @@ Item {
 
             ScrollBar.vertical: ScrollBar {}
 
+            // A click changes the selection, and the rows near the
+            // selection grow (selectionWaveFactor). When rows above the
+            // clicked row grow, the clicked row moves down, and the second
+            // click of a double-click can land on another row. So a click
+            // anchors the clicked row: while the rows resize, contentY
+            // keeps the top of that row at the same place in the view. The
+            // row only grows downward, so the mouse stays on it.
+            property int anchorIndex: -1
+            property real anchorTop: 0
+
+            function anchorRow(row) {
+                anchorIndex = row.index
+                anchorTop = row.y - contentY
+                anchorTimer.restart()
+            }
+
+            function keepAnchor(rowY) {
+                const maxY = originY + Math.max(0, contentHeight - height)
+                contentY = Math.max(originY, Math.min(rowY - anchorTop, maxY))
+            }
+
+            // Longer than the row height animation (120 ms).
+            Timer {
+                id: anchorTimer
+                interval: 400
+                onTriggered: listView.anchorIndex = -1
+            }
+
+            // A scroll by the user ends the anchor.
+            onMovementStarted: anchorIndex = -1
+
             delegate: Rectangle {
                 id: entry
 
@@ -324,6 +355,10 @@ Item {
                 visible: matches
                 clip: true
                 color: ListView.isCurrentItem ? "#3d5a78" : "transparent"
+
+                // See listView.anchorRow().
+                onYChanged: if (listView.anchorIndex === entry.index)
+                                listView.keepAnchor(entry.y)
 
                 Connections {
                     target: PlaylistThumbnailProvider
@@ -423,6 +458,7 @@ Item {
                     property int dragIndex: -1
                     onPressed: {
                         listView.forceActiveFocus()
+                        listView.anchorRow(entry)
                         listView.currentIndex = entry.index
                         dragIndex = entry.index
                     }
@@ -437,6 +473,9 @@ Item {
                         const pt = mapToItem(listView.contentItem, mouseX, mouseY)
                         const target = listView.indexAt(pt.x, pt.y)
                         if (target >= 0 && target !== dragIndex) {
+                            // The move changes the row indexes, so the
+                            // click anchor no longer names the right row.
+                            listView.anchorIndex = -1
                             editor.controller.playlist.move(dragIndex, target)
                             dragIndex = target
                             listView.currentIndex = target

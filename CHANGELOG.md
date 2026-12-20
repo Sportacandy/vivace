@@ -28,6 +28,9 @@ each get their own entry instead.
   of the captions. Before, Vivace selected the first track that matched.
 
 ### Fixed
+- A double-click on a playlist row plays that row. Before, the rows
+  above it could grow after the first click and move it down, so the
+  second click sometimes played the row above.
 - The Android APK from CI can be installed. It had no signature before;
   CI now signs it with the project's private key, so later APKs install
   over it as updates.
