@@ -11,12 +11,6 @@ each get their own entry instead.
 
 ## [Unreleased]
 
-### Fixed
-- On Android, the app settings showed Vivace's version as 1.0. They now
-  show the real version, for example 0.8.1. The APK's version code now
-  grows with each release (801 for 0.8.1), so Android can tell releases
-  apart.
-
 ## [0.8.1] — 2026-12-29
 
 ### Fixed
@@ -25,6 +19,10 @@ each get their own entry instead.
   to about one CPU core.
   Vivace now decodes a new preview frame only when the pointer moves to
   another position.
+- On Android, the app settings showed Vivace's version as 1.0. They now
+  show the real version, for example 0.8.1. The APK's version code now
+  grows with each release (801 for 0.8.1), so Android can tell releases
+  apart.
 
 ## [0.8.0] — 2026-12-20
 
