@@ -369,6 +369,10 @@ elseif(UNIX)
     endif()
 endif()
 
+# Android versionCode, see QT_ANDROID_VERSION_CODE below.
+math(EXPR VIVACE_ANDROID_VERSION_CODE
+     "${PROJECT_VERSION_MAJOR} * 10000 + ${PROJECT_VERSION_MINOR} * 100 + ${PROJECT_VERSION_PATCH}")
+
 set_target_properties(vivace PROPERTIES
     WIN32_EXECUTABLE TRUE
     MACOSX_BUNDLE TRUE
@@ -430,6 +434,12 @@ set_target_properties(vivace PROPERTIES
     # reads it correctly, so without this property the files stay inside
     # the APK and yt-dlp finds no JS runtime and no PO token.
     QT_ANDROID_LEGACY_PACKAGING TRUE
+    # The version Android shows in app settings, and the number it compares
+    # for updates. Without these, Qt writes versionName 1.0 and versionCode 1
+    # into every APK. The code is major * 10000 + minor * 100 + patch
+    # (0.8.1 -> 801), so minor and patch must stay below 100.
+    QT_ANDROID_VERSION_NAME "${PROJECT_VERSION}"
+    QT_ANDROID_VERSION_CODE "${VIVACE_ANDROID_VERSION_CODE}"
 )
 
 # Windows: embed the brand icon into the executable. The RC references
