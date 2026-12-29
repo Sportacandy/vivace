@@ -17,6 +17,9 @@ is also published from the tip of `main` between tagged releases. See
 
 ## Status
 
+**v0.8.1** — Resting the mouse pointer on the seek bar no longer
+uses a CPU core. See CHANGELOG.md for details.
+
 **v0.8.0** — On Windows, macOS, and Linux, ARIB captions in TS
 recordings show as images with the position, color, and ruby
 (furigana) of the broadcast. When a file has a bitmap subtitle track
