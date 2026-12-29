@@ -11,6 +11,12 @@ each get their own entry instead.
 
 ## [Unreleased]
 
+### Fixed
+- While the mouse pointer rested on the seek bar, the seek preview decoded
+  the same frame again every 60 ms and used about a third of a CPU core.
+  Vivace now decodes a new preview frame only when the pointer moves to
+  another position.
+
 ## [0.8.0] — 2026-12-20
 
 ### Added

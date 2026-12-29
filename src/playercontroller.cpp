@@ -839,10 +839,12 @@ void PlayerController::updateSeekPreviewSource()
             m_previewReady = false;
             m_previewPriming = false;
             m_previewPendingMs = -1;
+            m_previewLastMs = -1;
             m_previewPlayer->setSource(src);
         }
     } else if (!m_previewPlayer->source().isEmpty()) {
         m_previewReady = false;
+        m_previewLastMs = -1;
         m_previewPlayer->setSource(QUrl());
     }
     const bool avail = localFile && m_player->hasVideo();
@@ -862,6 +864,7 @@ void PlayerController::onPreviewFrameChanged()
         m_previewReady = true;
         if (m_previewPendingMs >= 0) {
             m_previewPlayer->setPosition(m_previewPendingMs);
+            m_previewLastMs = m_previewPendingMs;
             m_previewPendingMs = -1;
         }
         return;
@@ -884,6 +887,12 @@ void PlayerController::requestSeekPreview(qint64 ms)
         m_previewPendingMs = ms; // applied once priming finishes
         return;
     }
+    // The hover timer in ControlBar.qml asks again every 60 ms, also while
+    // the pointer rests on the seek bar. Seeking to the same position again
+    // decodes the same frame again, so skip it.
+    if (ms == m_previewLastMs)
+        return;
+    m_previewLastMs = ms;
     m_previewPlayer->setPosition(ms);
 }
 

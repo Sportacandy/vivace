@@ -845,6 +845,8 @@ private:
     bool m_previewReady = false;
     bool m_seekPreviewAvailable = false;
     qint64 m_previewPendingMs = -1;
+    // The position the preview player last seeked to (-1 = none yet).
+    qint64 m_previewLastMs = -1;
     QString m_mediaTitle;
     QUrl m_currentPlaylistFile;
     QString m_pendingStreamTitle; // title to adopt on the next source change
